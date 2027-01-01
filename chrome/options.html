@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switchboard Bridge: Control center</title><link rel="stylesheet" href="options.css"></head><body>
+<header><h1>Switchboard Bridge <small id="ver"></small></h1><div id="status" class="pill">…</div></header>
+<main>
+<section class="card"><h2>Connection</h2>
+  <p class="hint">In VS Code open the Switchboard panel, then Settings, then <b>Copy token</b>, and paste it here.</p>
+  <div class="grid">
+    <label>Token<input id="token" type="password" placeholder="paste token" autocomplete="off"></label>
+    <label>Port<input id="port" type="number" min="1024" max="65535"></label>
+    <label>Window mode<select id="mode"><option value="peek">Small window, no focus (recommended)</option><option value="normal">Normal window</option><option value="minimized">Minimized</option></select></label>
+  </div>
+  <label class="chk"><input type="checkbox" id="keep"> Keep the window open when a login is needed</label>
+  <div class="row"><button id="save" class="primary">Save and connect</button><span id="connmsg" class="hint"></span></div>
+</section>
+<section class="card"><h2>Saved logins <span id="count" class="badge"></span></h2>
+  <p class="hint">Logins stay in this browser only. They are never sent to VS Code. Do not press Log out on the site after saving.</p>
+  <table><thead><tr><th>Provider</th><th>Name</th><th>Account</th><th>State</th><th>Saved</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <div id="empty" class="empty" hidden>No saved logins yet. Add one below.</div>
+  <div class="row"><button id="verify" class="ghost">Check all logins</button></div>
+  <h3>Add a login</h3>
+  <div class="grid">
+    <label>Provider<select id="prov"><option value="deepseek">DeepSeek</option><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option></select></label>
+    <label><span id="lbllabel">Name (optional)</span><input id="lbl" placeholder="for example Work"></label>
+  </div>
+  <ol class="steps"><li>Press <b>Open login window</b> and sign in to your account there.</li><li>Come back and press <b>Save this login</b>.</li></ol>
+  <div class="row"><button id="prep">1. Open login window</button><button id="savelogin" class="primary">2. Save this login</button></div>
+</section>
+<section class="card" id="bcCard"><h2>Browser control <span id="bcState" class="badge"></span></h2>
+  <p class="hint">Lets the AI Switchboard agent, or you from VS Code, open and operate tabs in this browser. <b>Nothing works until you allow websites here.</b> It only controls tabs Switchboard opened or you adopted (they sit in a blue "Switchboard" tab group). It never touches bank, payment, sign-in or password-manager pages, and never types into password or card fields.</p>
+  <div class="row"><button id="bcAll" class="primary">Allow all websites</button><button id="bcNone" class="ghost">Remove all access</button></div>
+  <div class="grid"><label>Or allow one website<input id="bcSite" placeholder="example.com" autocomplete="off"></label></div>
+  <div class="row"><button id="bcAdd">Allow this website</button></div>
+  <div id="bcList" class="out" hidden></div>
+  <div class="row"><button id="bcStop" class="stopbtn">Stop browser control now</button><button id="bcResume" class="ghost" hidden>Resume</button><span id="bcMsg" class="hint"></span></div>
+</section>
+<section class="card"><h2>Site check</h2>
+  <p class="hint">Opens the site and reports whether the chat box and answers can be found. Nothing is typed or sent. Run this when a site stops working.</p>
+  <div class="row" id="probes"></div><pre id="probeout" class="out" hidden></pre>
+</section>
+<section class="card"><h2>Support</h2>
+  <div class="row"><button id="diag">Copy diagnostics</button><button id="reloadlog" class="ghost">Refresh log</button><span id="supmsg" class="hint"></span></div>
+  <pre id="log" class="out"></pre>
+  <p class="hint">Diagnostics and the log never contain tokens, cookies or your API key.</p>
+</section>
+</main><script src="options.js"></script></body></html>

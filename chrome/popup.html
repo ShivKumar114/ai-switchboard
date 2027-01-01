@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head><body>
+<h1>Switchboard Bridge <span id="ver"></span></h1>
+<div id="status" class="status">…</div>
+<section>
+  <label>Token (VS Code → Switchboard → Settings → Copy token)</label>
+  <input id="token" type="password" placeholder="paste token" autocomplete="off">
+  <div class="row"><div><label>Port</label><input id="port" type="number" value="47821"></div>
+  <div><label>Window mode</label><select id="mode"><option value="peek">Small window, no focus</option><option value="normal">Normal window</option><option value="minimized">Minimized</option></select></div></div>
+  <label class="chk"><input type="checkbox" id="keep"> Keep the window open when a login is needed</label>
+  <button id="save">Save and connect</button>
+</section>
+<section>
+  <h2>Saved logins</h2>
+  <div id="sessions" class="list"></div>
+  <div class="row"><select id="prov"><option value="deepseek">DeepSeek</option><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option></select><input id="lbl" placeholder="label (optional)"></div>
+  <div class="row"><button id="prep">1. Open login window</button><button id="savelogin">2. Save this login</button></div>
+  <p class="hint">Gemini: uses the browser's own Google accounts. Enter the account number (0 = first) in the label box when saving.</p>
+  <button id="verify" class="ghost">Check all logins</button>
+</section>
+<button id="bstop" class="ghost" title="Stops the AI from controlling any tab until you resume it in the control center">Stop browser control</button>
+<div class="row"><button id="center" class="ghost">Open control center</button><button id="diag" class="ghost">Copy diagnostics</button></div>
+<div id="msg" class="msg"></div>
+<script src="popup.js"></script></body></html>

@@ -1,0 +1,26 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: "What you did, what you expected, what you got."
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: AI Switchboard version, placeholder: 1.2.0 }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Account type involved
+      options: [API key, Website account (Chrome), Codex CLI, Not account related]
+    validations: { required: true }
+  - type: textarea
+    id: diag
+    attributes:
+      label: Diagnostics
+      description: Panel → Settings → Copy diagnostics, then paste here. It contains no keys, tokens or cookies, but read it before posting.
+      render: text

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.vsix
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode-test/
+# local scratch and secrets: never commit these
+.env
+.env.*
+*.pem
+*.key
+tests/shot_*.png
