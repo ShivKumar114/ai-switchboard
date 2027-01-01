@@ -1,0 +1,84 @@
+AI SWITCHBOARD - SETUP (sirf 2 cheezein install karni hain)
+
+Is folder mein:
+  ai-switchboard-{VER}.vsix   -> VS Code (ya Cursor/Windsurf/VSCodium) ke liye
+  chrome-extension/           -> Chrome ke liye (sirf web login wale accounts chahiye to)
+
+STEP 1: VS Code mein install
+  Extensions (Ctrl+Shift+X) -> upar "..." menu -> "Install from VSIX..." -> ai-switchboard-{VER}.vsix chuno
+  Left bar mein "AI Switchboard" icon dikhega.
+
+STEP 2: Pehla account (API key, sabse aasan)
+  Panel -> Accounts -> API key -> provider chuno -> key paste -> Add -> "Test" dabao
+  Phir Ask tab mein sawal likho.
+  (Bahut saari keys ek saath: bulk box mein ek line = ek key, ya  naam,key)
+
+STEP 3 (optional): Web login accounts
+  a) Chrome: chrome://extensions -> Developer mode ON -> "Load unpacked" -> is folder ka chrome-extension/ chuno
+  b) VS Code panel -> Settings -> "Copy token"
+  c) Chrome mein Switchboard Bridge icon -> token paste -> "Save and connect"  (Connected dikhna chahiye)
+  c2) Chrome icon par right-click -> Options: yahan control center khulta hai (logins ka Test / Rename / Remove, Check site, log)
+  d) Panel -> Accounts -> Web login -> provider -> "1. Prepare browser" -> site par login karo -> "3. Save this login"
+     (site par Log out mat dabana). Har account ke liye dohrao.
+  e) Gemini: naam box mein Google account number likho (0 = pehla, "1: work" = dusra), phir Save.
+
+STEP 3b (optional): Codex accounts (kai email se Codex chalana)
+  Panel -> Codex tab. Agar "not installed" dikhe to wahi install ke steps likhe aayenge (copy button ke saath).
+  Install ho jaye to Re-check dabao. Phir naam likho -> "Sign in with browser" -> jo link/code dikhe usse sign-in karo.
+  Ek time par ek hi sign-in karo. Har email ka alag private folder banta hai, isliye accounts ek doosre ko overwrite nahi karte.
+  Limit lagne par agle account par chala jata hai; tab mein dikhta hai ki kis email ki limit kab lagi aur kab reset hogi (andaza, Codex ke message se).
+  Max 100 accounts.
+
+STEP 3c (naya, v0.4): Automation tab
+  Panel -> Automation. Har card ke neeche chhota explanation likha hai. Pehle sab kuch safe/off hai.
+  - Applying edits: default "Ask me first". "Auto: small edits" sirf saaf, exact-match edits apne aap lagata hai; baaki ruk jate hain aur wajah dikhti hai. Ctrl+Z chalta hai.
+  - Run my checks: apni command likho (jaise npm test) -> Save -> "Confirm this command". Bina confirm ke command kabhi nahi chalti.
+    Command aapke computer par chalti hai, sirf bharose wali command confirm karna. Fail hone par AI ko failure bhejta hai (limit aap set karte ho).
+  - How a task is run: Once / + Second opinion / Compare two / Steps. Dusra opinion aur Compare 2 providers ka quota use karte hain.
+  - Smart routing, Quiet hours, Alerts, Git, Project index, Prompt templates, Export/Import settings: sab isi tab mein.
+  - Ask tab mein upar mode aur template chun sakte ho. Usage tab mein har account ka health score dikhta hai.
+
+STEP 4 (optional): Cline / Roo Code / Continue / Aider ke liye
+  Panel -> Settings -> "Local API" ON karo. Base URL aur key ke saath har tool ke liye setup text copy karne ke buttons wahin hain.
+  Ye sirf chat chalata hai (tool-calling nahi). Details README mein.
+
+OLLAMA, APNE ENDPOINTS, PRIVACY (v0.5)
+  Ollama: Accounts -> provider "Ollama" -> "Detect installed models" -> Add account. Key nahi chahiye.
+  Apna server: Accounts -> Endpoints -> "Add an endpoint" (naam, address, style, model). Phir us endpoint ka account jodo.
+  Privacy tab: secrets jaise API key bhejne se pehle placeholder ban jate hain aur jawab mein wapas aa jate hain. "Try it" mein text daal ke dekh lo.
+  Company proxy: Privacy tab -> Network mein proxy aur certificate file daalo, "Test connection" dabao.
+  Audit log: kab, kisko, kitna bheja - prompt ya jawab nahi. Privacy tab se dekh ya clear kar sakte ho.
+
+MADAD CHAHIYE TO
+  Panel -> Settings -> "Copy diagnostics" dabao aur wo text bhejo. Isme koi key/token/cookie nahi hota.
+
+DHYAN RAKHNA
+  - Web accounts ke liye Chrome aur VS Code dono khule rahein. API accounts ko Chrome nahi chahiye.
+  - Chrome-extension folder install ke baad delete/move mat karna.
+  - Web automation aur kai accounts se limit bachna provider ke terms ke khilaf ho sakta hai. Risk aapka hai.
+  - Saved logins credentials jaise hain: Chrome profile aur token kisi ko mat dena.
+  - Auto-apply aur "Run my checks" tabhi on karo jab aap pehle manual mode mein 2-3 tasks dekh chuke ho.
+  - Codex ke liye alag login-folders extension ki storage mein rehte hain. Wo folder kisi ko mat dena.
+  - Chat sites ke pages badalte hain, isliye web login kabhi fail ho sakta hai. API key zyada stable hai.
+  - Error aaye to uska pura text (jisme [step: ...] ho) bhej dena.
+
+SKILLS AUR MODES (v1.0)
+  - Panel mein naya Skills tab hai. Skill matlab chhoti likhi hui salah jo AI follow karta hai, jaise debugging ka tarika ya code review checklist. Ye sirf text hai, kuch chalta nahi.
+  - Mode matlab kaam karne ka tarika (Debugging, Production, Review...). Ask tab mein "Mode" chuno. Mode apni salah aur apne skills saath lata hai.
+  - Har skill ka apna on/off switch hai. Shuru mein sab off hain.
+  - GitHub se download: repository ka address paste karo, Find dabao, jo chahiye wo chuno. Download hue skills off se shuru hote hain. Download karne se pehle unka text padh lo.
+  - Apna skill: "Add your own skill" mein likho ya .md file jodo.
+  - Har task mein dikhta hai ki kaunsa mode aur kaunse skills use hue.
+
+BROWSER CONTROL (Chrome ko AI se chalana)
+  - Chrome mein Switchboard Bridge ke Options kholo -> Browser control -> "Allow all websites" (ya ek ek website). Ye Chrome khud tumse poochta hai.
+  - VS Code panel -> Browser tab. Pehle "How careful" mein mode chuno:
+    Allowed sites (default): sirf tumhari list ki sites par kaam, bhejne/kharidne/delete se pehle poochta hai.
+    Ask every step: har badlav se pehle poochta hai.
+    Free: bina poochhe, par sirf 15 se 120 minute ke liye, phir apne aap band.
+  - Bank, payment, sign-in, password aur AI chat pages kisi bhi mode mein nahi chhute. Password aur card kabhi type ya read nahi hote.
+  - Stop button panel, Chrome popup aur page par hamesha hai. Stop ke baad Resume dabana padta hai.
+  - Page ka text AI ko bhatka sakta hai, isliye logged-in accounts ke liye Allowed sites hi rakho.
+
+TOUR
+  - Pehli baar panel kholne par ek chhota tour chalta hai. Dobara dekhna ho to Settings -> Product tour.

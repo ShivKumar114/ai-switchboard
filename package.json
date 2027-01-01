@@ -1,0 +1,15 @@
+{
+  "name": "ai-switchboard-repo",
+  "private": true,
+  "description": "Monorepo for AI Switchboard (VS Code extension + Chrome companion). No runtime dependencies.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "test:e2e": "python3 tests/ui.e2e.py && python3 tests/codex_ui.e2e.py && python3 tests/auto_ui.e2e.py && python3 tests/options.e2e.py && python3 tests/privacy_ui.e2e.py && python3 tests/tour_ui.e2e.py && python3 tests/skills_ui.e2e.py && python3 tests/browser_ui.e2e.py && python3 tests/answer_ui.e2e.py && python3 tests/md.e2e.py && python3 tests/chrome_adapters.e2e.py",
+    "test:e2e:real-chrome": "python3 tests/chrome_real.e2e.py && python3 tests/browser_real.e2e.py",
+    "check": "node scripts/check-syntax.js",
+    "build": "python3 scripts/build.py",
+    "verify": "npm run check && npm test && npm run build"
+  }
+}

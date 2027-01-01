@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/ShivKumar114/ai-switchboard/security/advisories/new
+    about: Report vulnerabilities privately. Replace ShivKumar114/ai-switchboard after you create the repository.

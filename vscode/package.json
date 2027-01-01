@@ -1,0 +1,53 @@
+{
+  "name": "ai-switchboard",
+  "displayName": "AI Switchboard",
+  "description": "Route coding tasks to DeepSeek, Gemini, Claude, ChatGPT, Mistral and Codex using your own API keys, logged-in web accounts or a pool of Codex CLI logins, with failover, usage tracking and safe code apply.",
+  "version": "1.2.0",
+  "publisher": "shivkumar114",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": { "type": "git", "url": "https://github.com/ShivKumar114/ai-switchboard.git" },
+  "bugs": { "url": "https://github.com/ShivKumar114/ai-switchboard/issues" },
+  "homepage": "https://github.com/ShivKumar114/ai-switchboard#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Programming Languages", "Other"],
+  "keywords": ["ai", "llm", "router", "deepseek", "gemini", "claude", "chatgpt", "mistral"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": "limited", "description": "Applying AI edits to files needs a trusted workspace." },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": { "activitybar": [ { "id": "switchboard", "title": "AI Switchboard", "icon": "media/icon.svg" } ] },
+    "views": { "switchboard": [ { "type": "webview", "id": "switchboard.panel", "name": "Switchboard" } ] },
+    "commands": [
+      { "command": "switchboard.open", "title": "AI Switchboard: Open" },
+      { "command": "switchboard.openAnswer", "title": "AI Switchboard: Open the last answer on the right" },
+      { "command": "switchboard.askSelection", "title": "AI Switchboard: Ask about selection" },
+      { "command": "switchboard.askFile", "title": "AI Switchboard: Ask about current file" },
+      { "command": "switchboard.applyLast", "title": "AI Switchboard: Review and apply last answer" },
+      { "command": "switchboard.tour", "title": "AI Switchboard: Take the tour" },
+      { "command": "switchboard.copyToken", "title": "AI Switchboard: Copy browser bridge token" },
+      { "command": "switchboard.copyDiagnostics", "title": "AI Switchboard: Copy diagnostics (for support)" },
+      { "command": "switchboard.cancelAll", "title": "AI Switchboard: Cancel all running tasks" }
+    ],
+    "menus": { "editor/context": [ { "command": "switchboard.askSelection", "when": "editorHasSelection", "group": "navigation@99" } ] },
+    "keybindings": [ { "command": "switchboard.askSelection", "key": "ctrl+alt+a", "mac": "cmd+alt+a", "when": "editorTextFocus" } ],
+    "configuration": {
+      "title": "AI Switchboard",
+      "properties": {
+        "switchboard.bridge.port": { "scope": "machine", "type": "number", "default": 47821, "description": "Local port for the browser bridge (127.0.0.1 only)." },
+        "switchboard.contextBudgetChars": { "type": "number", "default": 60000, "description": "Maximum characters of file context sent with a task." },
+        "switchboard.timeoutSec": { "type": "number", "default": 240, "description": "Give up on one attempt after this many seconds." },
+        "switchboard.maxConcurrentTasks": { "type": "number", "default": 3, "description": "How many tasks may run at the same time." },
+        "switchboard.maxAccountsPerProvider": { "type": "number", "default": 100, "description": "Upper limit of accounts per provider." },
+        "switchboard.codex.path": { "scope": "machine", "type": "string", "default": "", "description": "Full path to the Codex CLI if it is not on PATH (leave empty to use \"codex\")." },
+        "switchboard.preferWeb": { "type": "boolean", "default": true, "description": "Try logged-in web accounts before API keys for the same provider." },
+        "switchboard.history.enabled": { "type": "boolean", "default": true, "description": "Keep a local history of tasks and answers (prompts are stored on this machine)." },
+        "switchboard.history.max": { "type": "number", "default": 200, "description": "Number of history entries to keep." },
+        "switchboard.excludeGlobs": { "type": "array", "default": ["node_modules", ".git", "dist", "build", ".next", "venv", "__pycache__", ".env", ".env.local"], "description": "Paths never sent as context and never written by AI edits." }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+name: A chat website stopped working
+description: A website account fails with "chat box not found" or similar
+labels: [adapter]
+body:
+  - type: dropdown
+    id: site
+    attributes: { label: Site, options: [DeepSeek, Claude, ChatGPT, Gemini, Other] }
+    validations: { required: true }
+  - type: textarea
+    id: err
+    attributes:
+      label: "Exact error text (including the [step: …] part)"
+    validations: { required: true }
+  - type: textarea
+    id: check
+    attributes:
+      label: Check site result
+      description: Chrome control center (right-click the companion icon → Options) → Check site → copy the result.
+      render: text
+  - type: input
+    id: when
+    attributes:
+      label: Date and browser
+      placeholder: "2026-12-28, Chrome 140"
+  - type: markdown
+    attributes: { value: "Do not paste cookies, tokens or screenshots that show your email." }

@@ -1,0 +1,95 @@
+AI SWITCHBOARD - SETUP (only 2 things to install)
+
+In this folder:
+  ai-switchboard-1.2.0.vsix   -> for VS Code (or Cursor / Windsurf / VSCodium)
+  chrome-extension/           -> for Chrome (needed only for website-login accounts)
+
+STEP 1: Install in VS Code
+  Extensions (Ctrl+Shift+X) -> "..." menu at the top -> "Install from VSIX..." -> choose ai-switchboard-1.2.0.vsix
+  An "AI Switchboard" icon appears in the left bar.
+
+STEP 2: First account (API key, the easiest way)
+  Panel -> Accounts -> API key -> choose a provider -> paste the key -> Add -> press "Test"
+  Then type your question in the Ask tab.
+  (To add many keys at once, use the bulk box: one key per line, or  name,key)
+
+STEP 3 (optional): Website-login accounts
+  a) Chrome: chrome://extensions -> turn Developer mode ON -> "Load unpacked" -> choose the chrome-extension/ folder
+  b) VS Code panel -> Settings -> "Copy token"
+  c) Click the Switchboard Bridge icon in Chrome -> paste the token -> "Save and connect" (it should show Connected)
+  d) Right-click the icon -> Options for the control center: Test / Rename / Remove logins, Check site, log
+  e) Panel -> Accounts -> Web login -> provider -> "1. Prepare browser" -> log in on the site -> "3. Save this login"
+     (Do not press Log out on the site.) Repeat for each account.
+  f) Gemini: type the Google account number in the name box (0 = first, "1: work" = second), then Save.
+
+STEP 3b (optional): Codex accounts (run Codex with several email addresses)
+  Panel -> Codex tab. If it says "not installed", follow the install steps shown there (with copy buttons).
+  Press Re-check. Then enter a name -> "Sign in with browser" -> sign in using the link or code shown.
+  Do one sign-in at a time. Each email gets its own private folder, so accounts never overwrite each other.
+  When an account hits its limit, the next one is used. The tab shows which email hit a limit, when,
+  and when it should reset (an estimate based on Codex's message). Maximum 100 accounts.
+
+STEP 3c: Automation tab
+  Panel -> Automation. Each card has a short explanation. Everything starts safe or off.
+  - Applying edits: the default is "Ask me first". "Auto: small edits" applies only clean, exact-match edits;
+    the rest are held and the reason is shown. Ctrl+Z works.
+  - Run my checks: type your command (for example npm test) -> Save -> "Confirm this command".
+    A command never runs without confirmation. It runs on your computer, so confirm only commands you trust.
+    If it fails, the failure is sent back to the AI, up to the limit you set.
+  - How a task is run: Once / + Second opinion / Compare two / Steps.
+    Second opinion and Compare use the quota of 2 providers.
+  - Smart routing, Quiet hours, Alerts, Git, Project index, Prompt templates and
+    Export/Import settings are all in this tab.
+  - You can pick the mode and template at the top of the Ask tab. The Usage tab shows each account's health score.
+
+STEP 4 (optional): For Cline / Roo Code / Continue / Aider
+  Panel -> Settings -> turn "Local API" ON. Buttons there copy the base URL, key and setup text for each tool.
+  Chat only (no tool calling). See the README for details.
+
+OLLAMA, YOUR OWN ENDPOINTS, PRIVACY
+  Ollama: Accounts -> provider "Ollama" -> "Detect installed models" -> Add account. No key needed.
+  Your own server: Accounts -> Endpoints -> "Add an endpoint" (name, address, style, model),
+  then add an account for that endpoint.
+  Privacy tab: secrets such as API keys are replaced by placeholders before sending and restored in the answer.
+  Paste text into "Try it" to see this.
+  Company proxy: Privacy tab -> Network -> enter the proxy and certificate file, press "Test connection".
+  Audit log: when, to whom and how much was sent, never the prompt or answer. View or clear it in the Privacy tab.
+
+IF YOU NEED HELP
+  Panel -> Settings -> "Copy diagnostics" and share that text. It contains no key, token or cookie.
+
+KEEP IN MIND
+  - For website accounts, keep both Chrome and VS Code open. API accounts do not need Chrome.
+  - Do not delete or move the chrome-extension folder after installing.
+  - Web automation, and using several accounts to get past limits, may break a provider's terms. The risk is yours.
+  - Saved logins are as sensitive as passwords. Do not share your Chrome profile or the token.
+  - Turn on auto-apply or "Run my checks" only after trying 2-3 tasks in manual mode.
+  - Codex login folders live in the extension's storage. Do not share them.
+  - Chat websites change, so website logins can fail at times. API keys are more stable.
+  - If you get an error, send the full text (including the [step: ...] part).
+
+SKILLS AND MODES
+  - A skill is short written advice the AI follows, such as a debugging method or a code review checklist.
+    It is only text; nothing is run.
+  - A mode is a way of working (Debugging, Production, Review...). Choose "Mode" in the Ask tab.
+    It brings its own advice and skills.
+  - Every skill has its own on/off switch. All are off at first.
+  - Download from GitHub: paste a repository address, press Find and choose what you want.
+    Downloaded skills start off. Read their text first.
+  - Your own skill: write it under "Add your own skill" or add a .md file.
+  - Each task shows which mode and skills were used.
+
+BROWSER CONTROL (let the AI drive Chrome)
+  - In Chrome open Switchboard Bridge Options -> Browser control -> "Allow all websites" (or one site at a time).
+    Chrome itself asks you.
+  - VS Code panel -> Browser tab. First choose a mode under "How careful":
+    Allowed sites (default): works only on sites in your list, asks before sending, buying or deleting.
+    Ask every step: asks before every change.
+    Free: no questions, but only for 15 to 120 minutes, then it switches off.
+  - Bank, payment, sign-in, password and AI chat pages are blocked in every mode.
+    Passwords and card numbers are never typed or read.
+  - A Stop button is always in the panel, the Chrome popup and on the page. After Stop you must press Resume.
+  - Page text can mislead the AI, so keep "Allowed sites" for logged-in accounts.
+
+TOUR
+  - A short tour runs the first time you open the panel. Replay it from Settings -> Product tour.
